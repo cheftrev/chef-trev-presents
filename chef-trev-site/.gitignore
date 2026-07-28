@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .env
+
+# This project uses pnpm (see "packageManager" in package.json, and pnpm-lock.yaml).
+# Running `npm install` generates a competing package-lock.json -- committing it can
+# make Netlify resolve different dependency versions than pnpm does.
+package-lock.json

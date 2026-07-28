@@ -3,6 +3,25 @@
   command = "npx vite build"
   publish = "dist/public"
 
+# Legacy URLs from the previous site. Google still crawls all three (confirmed in
+# Search Console, July 2026) but no route serves them, so they were falling through
+# to the SPA fallback below, rendering NotFound, and self-tagging noindex.
+# These must stay ABOVE the catch-all -- Netlify matches rules in order.
+[[redirects]]
+  from = "/private-dinners"
+  to = "/experiences/private-dinners"
+  status = 301
+
+[[redirects]]
+  from = "/supper-club"
+  to = "/experiences/chefs-table"
+  status = 301
+
+[[redirects]]
+  from = "/bachelor-bachelorette"
+  to = "/experiences/events"
+  status = 301
+
 # Single-page-app fallback so /about, /menu, etc. resolve to the app.
 # (Netlify processes form POSTs before this, so the contact form still works.)
 [[redirects]]
