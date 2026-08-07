@@ -1,0 +1,289 @@
+<title>AI Visibility Dashboard — Chef Trev Presents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /*
+    Deliberately single-theme: a candlelit dining room after dark.
+    Every color is painted explicitly from tokens so the page holds on any host ground.
+    Palette — warm charcoal ground, ivory type, one candle-gold accent; green/red reserved for deltas only.
+  */
+  :root{
+    color-scheme: dark;
+    --ground:#17130f;        /* dim room */
+    --panel:#211b15;         /* set table */
+    --panel-2:#2a231b;       /* raised card */
+    --line:#3a3025;          /* hairline, warm */
+    --ivory:#f1e8d8;         /* candlelit linen */
+    --ivory-dim:#c9beac;
+    --muted:#a2937c;         /* muted brass */
+    --faint:#75695a;
+    --gold:#e6ac54;          /* candle flame — the single accent */
+    --gold-soft:#b9863f;
+    --good:#8fae74;          /* sage — positive delta */
+    --bad:#cf6a55;           /* clay — negative delta */
+    --track:#332a20;
+    --shadow: 0 1px 0 rgba(255,255,255,.02), 0 18px 40px -24px rgba(0,0,0,.8);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ground);
+    color:var(--ivory);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(16px,4vw,44px);
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-soft);
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+  a{color:var(--gold);text-decoration:none}
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* Masthead */
+  .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+    padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .mast .brand{display:flex;align-items:center;gap:12px}
+  .flame{width:22px;height:30px;flex:none}
+  .mast h1{font-size:clamp(20px,2.6vw,27px);letter-spacing:.01em}
+  .mast .sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .mast .period{text-align:right}
+  .mast .period .m{font-family:var(--serif);font-size:20px}
+  .mast .period .n{color:var(--muted);font-size:12px;font-family:var(--mono);letter-spacing:.08em}
+
+  section{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .sec-head h2{font-size:18px}
+  .sec-head .hint{color:var(--faint);font-size:12px;margin-left:auto;font-family:var(--mono);letter-spacing:.04em}
+
+  /* Score hero */
+  .hero{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:26px;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+  .gauge{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  .gauge svg{width:190px;height:190px}
+  .gauge .num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--gold)}
+  .gauge .den{color:var(--muted);font-size:14px}
+  .band{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--gold-soft);
+    color:var(--gold);border-radius:100px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .trend{margin-top:10px;color:var(--muted);font-size:12px;font-family:var(--mono)}
+  .trend .up{color:var(--good)}
+
+  .components{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;align-content:center}
+  .cmp{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+  .cmp .lbl{font-size:12.5px;color:var(--ivory-dim)}
+  .cmp .val{font-family:var(--mono);font-size:12.5px;color:var(--ivory)}
+  .cmp .val .d{font-size:11px;margin-left:6px}
+  .cmp .d.up{color:var(--good)} .cmp .d.down{color:var(--bad)} .cmp .d.flat{color:var(--faint)}
+  .bar{grid-column:1/-1;height:5px;background:var(--track);border-radius:4px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));border-radius:4px}
+
+  /* Cards + tables */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 6px;box-shadow:var(--shadow)}
+  .card h3{font-size:15px;margin-bottom:2px}
+  .card .cap{color:var(--muted);font-size:12px;margin:2px 0 12px}
+  .tablewrap{overflow-x:auto;margin:0 -18px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:100%}
+  th,td{text-align:left;padding:8px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400}
+  tr:last-child td{border-bottom:none}
+  td .p{color:var(--ivory);display:block}
+  td .meta{color:var(--muted);font-size:11.5px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10.5px;font-family:var(--mono);letter-spacing:.04em;white-space:nowrap}
+  .pill.win{background:rgba(143,174,116,.14);color:var(--good);border:1px solid rgba(143,174,116,.35)}
+  .pill.loss{background:rgba(207,106,85,.13);color:var(--bad);border:1px solid rgba(207,106,85,.32)}
+  .pill.pos{background:rgba(230,172,84,.13);color:var(--gold);border:1px solid rgba(230,172,84,.3)}
+  .pill.h{color:var(--bad);border:1px solid rgba(207,106,85,.4);background:none}
+  .pill.m{color:var(--gold);border:1px solid rgba(230,172,84,.35);background:none}
+  .rank{font-family:var(--serif);color:var(--gold);font-size:16px}
+
+  ul.clean{list-style:none;margin:0;padding:0 0 12px}
+  ul.clean li{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;gap:10px}
+  ul.clean li:last-child{border-bottom:none}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 7px;border-radius:4px;height:fit-content;white-space:nowrap}
+  .tag.own{background:rgba(143,174,116,.14);color:var(--good)}
+  .tag.hunt{background:rgba(230,172,84,.13);color:var(--gold)}
+
+  /* Actions */
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .act{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+    border-left:3px solid var(--gold);border-radius:10px;padding:16px}
+  .act .no{font-family:var(--serif);color:var(--gold);font-size:26px;line-height:1}
+  .act .do{font-size:13.5px;color:var(--ivory);margin:6px 0 10px;font-weight:600}
+  .act .fx{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .impact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;
+    margin-top:16px;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--ivory-dim)}
+  .impact b{color:var(--gold);font-weight:600}
+
+  footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:11.5px;font-family:var(--mono);letter-spacing:.03em;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .components{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .actions{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .bar>i,.ring-val{transition:all .6s cubic-bezier(.2,.7,.2,1)}
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="brand">
+      <svg class="flame" viewBox="0 0 22 30" aria-hidden="true">
+        <path d="M11 1C6 7 3 10 3 17a8 8 0 0 0 16 0c0-4-2-6-4-9-1 3-2 4-3.5 4C10 12 12 6 11 1Z"
+              fill="var(--gold)" opacity=".9"/>
+        <path d="M11 12c-2 2-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6Z" fill="var(--ground)"/>
+      </svg>
+      <div>
+        <h1>Chef Trev Presents</h1>
+        <div class="sub">AI Search Visibility &middot; Monthly Executive Dashboard</div>
+      </div>
+    </div>
+    <div class="period">
+      <div class="m">August 2026</div>
+      <div class="n">MONTH 0 &middot; BASELINE</div>
+    </div>
+  </header>
+
+  <!-- SCORE -->
+  <section>
+    <div class="hero">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="AI Visibility Score 31 out of 100">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--track)" stroke-width="9"/>
+          <circle class="ring-val" cx="60" cy="60" r="52" fill="none" stroke="var(--gold)" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="326.7"
+                  stroke-dashoffset="225.4" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" class="num" fill="var(--gold)"
+                style="font-family:var(--serif);font-size:34px">31</text>
+          <text x="60" y="76" text-anchor="middle" fill="var(--muted)" style="font-size:9px;font-family:var(--mono)">/ 100</text>
+        </svg>
+        <span class="band">Building</span>
+        <div class="trend"><span class="up">&#9650; +3</span> vs last month &middot; Apr 28 &rarr; Jun 34</div>
+      </div>
+
+      <div class="components" aria-label="Score components">
+        <!-- each: label, value+delta, bar -->
+        <div class="cmp"><span class="lbl">Mention Frequency</span><span class="val tnum">25<span class="d up">&#9650;4</span></span><div class="bar"><i style="width:25%"></i></div></div>
+        <div class="cmp"><span class="lbl">Brand Consistency</span><span class="val tnum">85<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="cmp"><span class="lbl">Share of Voice</span><span class="val tnum">15<span class="d up">&#9650;2</span></span><div class="bar"><i style="width:15%"></i></div></div>
+        <div class="cmp"><span class="lbl">Website Coverage</span><span class="val tnum">50<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:50%"></i></div></div>
+        <div class="cmp"><span class="lbl">Local Authority</span><span class="val tnum">8<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:8%"></i></div></div>
+        <div class="cmp"><span class="lbl">Topical Authority</span><span class="val tnum">40<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:40%"></i></div></div>
+        <div class="cmp"><span class="lbl">Citation Quality</span><span class="val tnum">45<span class="d up">&#9650;5</span></span><div class="bar"><i style="width:45%"></i></div></div>
+        <div class="cmp"><span class="lbl">Trust Signals</span><span class="val tnum">35<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:35%"></i></div></div>
+        <div class="cmp"><span class="lbl">Review Strength</span><span class="val tnum">0<span class="d down">&#9660; drag</span></span><div class="bar"><i style="width:1%"></i></div></div>
+        <div class="cmp"><span class="lbl">Freshness</span><span class="val tnum">60<span class="d flat">&mdash;</span></span><div class="bar"><i style="width:60%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WON / LOST -->
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h3>Top prompts won</h3>
+        <p class="cap">Named &amp; well-placed this month</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Prompt</th><th>Platform</th><th>Pos.</th></tr></thead>
+            <tbody>
+              <tr><td><span class="p">Candlelit garden dinner in LA &mdash; does it exist?</span><span class="meta">LUX-06 &middot; Luxury</span></td><td>Perplexity</td><td><span class="rank">2</span></td></tr>
+              <tr><td><span class="p">Farm-to-table supper club in LA?</span><span class="meta">FTT-08 &middot; Farm-to-table</span></td><td>Perplexity</td><td><span class="rank">1</span></td></tr>
+              <tr><td><span class="p">Family-style supper club recommendations</span><span class="meta">SUP-03 &middot; Supper Club</span></td><td>Claude</td><td><span class="rank">2</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top prompts lost</h3>
+        <p class="cap">High-priority, not mentioned</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Prompt</th><th>Won by</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><span class="p">Best private chef in LA for a dinner party</span><span class="meta">PCH-01 &middot; Private Chef</span></td><td>Take a Chef</td><td><span class="pill loss">reviews</span></td></tr>
+              <tr><td><span class="p">Farm-to-table catering companies in LA</span><span class="meta">CAT-03 &middot; Catering</span></td><td>Heirloom LA</td><td><span class="pill loss">GBP + Yelp</span></td></tr>
+              <tr><td><span class="p">Private chef for 12 in Pasadena</span><span class="meta">PCH-06 &middot; Private Chef</span></td><td>marketplaces</td><td><span class="pill loss">no local page</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITORS / CITATIONS -->
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h3>Biggest competitor gains</h3>
+        <p class="cap">Rising in our prompt set</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Competitor</th><th>Seen</th><th>Threat</th></tr></thead>
+            <tbody>
+              <tr><td><span class="p">Take a Chef</span><span class="meta">Private-chef marketplace</span></td><td class="tnum">+9</td><td><span class="pill h">High</span></td></tr>
+              <tr><td><span class="p">Outstanding in the Field</span><span class="meta">National pop-up brand</span></td><td class="tnum">+5</td><td><span class="pill h">High</span></td></tr>
+              <tr><td><span class="p">Heirloom LA</span><span class="meta">Local caterer</span></td><td class="tnum">+4</td><td><span class="pill m">Med</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>New citations discovered</h3>
+        <p class="cap">Sources the engines newly used</p>
+        <ul class="clean">
+          <li><span class="tag own">OWN IT</span><span>Our <b style="color:var(--gold);font-weight:600">/experiences/chefs-table</b> page cited by Perplexity for the garden-dinner prompt.</span></li>
+          <li><span class="tag hunt">PURSUE</span><span>An <i>"11 best private dining LA"</i> listicle cited for 3 rivals &mdash; pitch for inclusion.</span></li>
+          <li><span class="tag hunt">PURSUE</span><span>Yelp powered every "best private chef" answer &mdash; we have no listing yet.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section>
+    <div class="sec-head"><h2>Priority actions &mdash; next 30 days</h2><span class="hint">pick 3, no more</span></div>
+    <div class="actions">
+      <div class="act">
+        <div class="no">1</div>
+        <div class="do">Create &amp; verify Google Business Profile</div>
+        <div class="fx">&rarr; Local Authority, Review Strength, Mention Frequency</div>
+      </div>
+      <div class="act">
+        <div class="no">2</div>
+        <div class="do">Launch Yelp listing + ask every past guest for a review</div>
+        <div class="fx">&rarr; Review Strength 0 &rarr; 45, ranked "best" prompts</div>
+      </div>
+      <div class="act">
+        <div class="no">3</div>
+        <div class="do">Ship FAQ page with FAQPage schema (built from the prompt library)</div>
+        <div class="fx">&rarr; Website Coverage, Trust Signals, budget prompts</div>
+      </div>
+    </div>
+    <div class="impact">
+      <b>Expected business impact.</b> These three fill the components sitting near zero &mdash; the cheapest points on the board. Closing them targets the exact high-intent buyers we lose today: the person asking for a <b>private chef in Pasadena</b>, the host planning a <b>dinner party in LA</b>. Each prompt we flip from lost to won is a buyer who now hears <b>Chef Trev Presents</b> first &mdash; unprompted, at the moment of decision.
+    </div>
+  </section>
+
+  <footer>
+    <span>Mockup with illustrative Month-0 data &middot; ai-visibility/07-dashboard</span>
+    <span>Score recipe: 06-visibility-score/scoring-framework.md</span>
+  </footer>
+
+</div>

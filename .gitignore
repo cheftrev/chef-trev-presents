@@ -1,2 +1,5 @@
 # macOS
 .DS_Store
+
+# AI Visibility raw answer-engine captures (large/noisy; regenerated)
+ai-visibility/reports/raw/
