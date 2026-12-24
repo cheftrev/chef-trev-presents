@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useCountUp(target: number, durationMs = 1600) {
-  const [value, setValue] = useState(0);
+  // Starts on the real number so the page's HTML says "60", not "0". The effect below rewinds it before it scrolls into view.
+  const [value, setValue] = useState(target);
   const ref = useRef<HTMLSpanElement | null>(null);
   const started = useRef(false);
   useEffect(() => {
@@ -9,6 +10,7 @@ export function useCountUp(target: number, durationMs = 1600) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { setValue(target); return; }
+    if (!started.current) setValue(0);
     const io = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !started.current) {
         started.current = true;

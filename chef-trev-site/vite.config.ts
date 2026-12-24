@@ -2,9 +2,11 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
+import { prerender } from "./prerender";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), prerender()],
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),

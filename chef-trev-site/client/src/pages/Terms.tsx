@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { setSocialMeta, setNoIndex } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
 import LegalPageLayout, { LegalSections, type LegalSection } from "@/components/LegalPageLayout";
 
@@ -89,26 +88,13 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function Terms() {
-  useEffect(() => {
-    document.title = "Terms of Service | Chef Trev Presents";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "The terms governing your use of cheftrevpresents.com, including inquiries, intellectual property, and liability.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Terms of Service | Chef Trev Presents",
-      description: descContent,
-      path: "/terms",
-      image: "/manus-storage/hero_people_dinner_moment_1.jpg",
-    });
-    setNoIndex();
-  }, []);
+  usePageHead({
+    title: "Terms of Service | Chef Trev Presents",
+    description: "The terms governing your use of cheftrevpresents.com, including inquiries, intellectual property, and liability.",
+    path: "/terms",
+    image: "/manus-storage/hero_people_dinner_moment_1.jpg",
+    noindex: true,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Terms of Service", "/terms"));
 

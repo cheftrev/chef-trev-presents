@@ -1,10 +1,9 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { IMAGES } from "@/lib/images";
 import { revealUp } from "@/lib/motion";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import PastMenusArchive from "@/components/PastMenusArchive";
@@ -58,35 +57,13 @@ const COURSES = [
 const courseViewport = { margin: "-15% 0px -15% 0px", once: false } as const;
 
 export default function MenuPage() {
-  useEffect(() => {
-    document.title = "Seasonal Farm-Traced Menus | Chef Trev Presents, LA";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Seasonal, family-style menus sourced from local Los Angeles farms — wood-fired vegetables, 14-hour brisket, sustainable seafood. Every source named.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "farm to table private chef LA, seasonal tasting menu Los Angeles, family style dinner menu, wood-fired private dining";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Seasonal Farm-Traced Menus | Chef Trev Presents, LA",
-      description: descContent,
-      path: "/menu",
-      image: IMAGES.food.platingChef,
-    });
-  }, []);
+  usePageHead({
+    title: "Seasonal Farm-Traced Menus | Chef Trev Presents, LA",
+    description: "Seasonal, family-style menus sourced from local Los Angeles farms — wood-fired vegetables, 14-hour brisket, sustainable seafood. Every source named.",
+    keywords: "farm to table private chef LA, seasonal tasting menu Los Angeles, family style dinner menu, wood-fired private dining",
+    path: "/menu",
+    image: IMAGES.food.platingChef,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Menu", "/menu"));
 

@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { IMAGES } from "@/lib/images";
 import { revealUp, viewportOnce } from "@/lib/motion";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ const BUDGET_RANGES = [
 const FAQS = [
   {
     q: "What is Chef Trev Presents?",
-    a: "Chef Trev Presents is a Los Angeles experiential private dining company founded by Chef Trevor Brown. It creates candlelit, family-style, multi-course dinners — most famously at the Bamboo Oasis, a bamboo-lined garden — designed to make guests feel seen, heard, and loved. The team has hosted 45 events for more than 1,000 guests.",
+    a: "Chef Trev Presents is a Los Angeles experiential private dining company founded by Chef Trevor Brown. It creates candlelit, family-style, multi-course dinners — most famously at the Bamboo Oasis, a bamboo-lined garden — designed to make guests feel seen, heard, and loved. The team has hosted 60 events for more than 1,500 guests.",
   },
   {
     q: "What makes it different from a private chef or caterer?",
@@ -93,35 +93,13 @@ export default function Contact() {
 
   const [errors, setErrors] = useState<{ name?: string; email?: string; eventType?: string }>({});
 
-  useEffect(() => {
-    document.title = "Book a Private Dinner in Los Angeles | Chef Trev Presents";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Request a seat at the Chef's Table, plan a private dinner or milestone event, or start a brand collaboration. Personal replies within two business days.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "book private chef Los Angeles, hire private dining experience LA, chef's table booking, private event chef Los Angeles";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Book a Private Dinner in Los Angeles | Chef Trev Presents",
-      description: descContent,
-      path: "/contact",
-      image: IMAGES.events.tableEmptySet,
-    });
-  }, []);
+  usePageHead({
+    title: "Book a Private Dinner in Los Angeles | Chef Trev Presents",
+    description: "Request a seat at the Chef's Table, plan a private dinner or milestone event, or start a brand collaboration. Personal replies within two business days.",
+    keywords: "book private chef Los Angeles, hire private dining experience LA, chef's table booking, private event chef Los Angeles",
+    path: "/contact",
+    image: IMAGES.events.tableEmptySet,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Contact", "/contact"));
 

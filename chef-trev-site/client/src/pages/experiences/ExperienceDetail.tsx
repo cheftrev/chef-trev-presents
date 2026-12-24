@@ -1,9 +1,8 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { revealUp, viewportOnce } from "@/lib/motion";
 import { useJsonLd, breadcrumb3 } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { getExperience } from "./data";
@@ -12,33 +11,13 @@ export default function ExperienceDetail({ slug }: { slug: string }) {
   const experience = getExperience(slug);
   const siblings = experience.siblings.map(getExperience);
 
-  useEffect(() => {
-    document.title = experience.metaTitle;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', experience.metaDescription);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = experience.metaDescription;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', experience.metaKeywords);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = experience.metaKeywords;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: experience.metaTitle,
-      description: experience.metaDescription,
-      path: `/experiences/${experience.slug}`,
-      image: experience.image,
-    });
-  }, [experience]);
+  usePageHead({
+    title: experience.metaTitle,
+    description: experience.metaDescription,
+    keywords: experience.metaKeywords,
+    path: `/experiences/${experience.slug}`,
+    image: experience.image,
+  });
 
   useJsonLd(
     "breadcrumb",

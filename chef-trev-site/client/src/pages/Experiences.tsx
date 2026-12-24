@@ -1,44 +1,21 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { IMAGES } from "@/lib/images";
 import { revealUp, viewportOnce } from "@/lib/motion";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { EXPERIENCES } from "@/pages/experiences/data";
 
 export default function Experiences() {
-  useEffect(() => {
-    document.title = "Chef's Table & Private Dinners in Los Angeles | Chef Trev";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Five ways to gather: the Bamboo Oasis chef's table, intimate home dinners, milestone events, brand collaborations & destination dining. Built in LA.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "chef's table experience LA, private dinner party chef Los Angeles, corporate dinner event LA, brand dinner experience, destination private chef";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Chef's Table & Private Dinners in Los Angeles | Chef Trev",
-      description: descContent,
-      path: "/experiences",
-      image: IMAGES.hero.tableCloseUp,
-    });
-  }, []);
+  usePageHead({
+    title: "Chef's Table & Private Dinners in Los Angeles | Chef Trev",
+    description: "Five ways to gather: the Bamboo Oasis chef's table, intimate home dinners, milestone events, brand collaborations & destination dining. Built in LA.",
+    keywords: "chef's table experience LA, private dinner party chef Los Angeles, corporate dinner event LA, brand dinner experience, destination private chef",
+    path: "/experiences",
+    image: IMAGES.hero.tableCloseUp,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Experiences", "/experiences"));
 

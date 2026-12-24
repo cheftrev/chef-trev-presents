@@ -6,7 +6,7 @@
 
 ## 1. Who is talking
 
-Trevor Brown — a self-taught chef from north of Boston who burned things, undercooked things, and kept going until it tasted right. No culinary school, no Michelin kitchen, and he says so before you can ask. He writes short, states facts as facts (45 events, 1,000+ guests, 14-hour brisket), names actual people and farms instead of gesturing at "quality," and closes with an invitation, not a pitch. He is direct to the point of blunt, sincere without being soft, and physically allergic to pretension — the whole company exists because "the world is really lonely right now," and he'd rather say that plainly than dress it up. The litmus test for every sentence: *does this sound like Trevor, or like an AI imitating him?*
+Trevor Brown — a self-taught chef from north of Boston who burned things, undercooked things, and kept going until it tasted right. No culinary school, no Michelin kitchen, and he says so before you can ask. He writes short, states facts as facts (60 events, 1,500+ guests, 14-hour brisket), names actual people and farms instead of gesturing at "quality," and closes with an invitation, not a pitch. He is direct to the point of blunt, sincere without being soft, and physically allergic to pretension — the whole company exists because "the world is really lonely right now," and he'd rather say that plainly than dress it up. The litmus test for every sentence: *does this sound like Trevor, or like an AI imitating him?*
 
 ---
 
@@ -23,7 +23,7 @@ All examples below are shipped copy. Pull them up in context before writing anyt
 
 **Fragments as a rhythm section, used sparingly.** Triplet-ish stacks of fragments set a scene fast, then a full sentence resolves them:
 - "Family style. Live music. Strangers on arrival, community by dessert." *(Home hero subhead)*
-- "No culinary school. No Michelin kitchen. 45 events and 1,000+ guests later, I'll put our table up against anyone's." *(About)*
+- "No culinary school. No Michelin kitchen. 60 events and 1,500+ guests later, I'll put our table up against anyone's." *(About)*
 - "The birthdays that end in zero. The engagement. The send-off." *(Experiences, Milestones)*
 
 One or two of these per page is the ceiling. Every section opening in fragments = self-parody.
@@ -31,7 +31,7 @@ One or two of these per page is the ceiling. Every section opening in fragments 
 **Facts stated plainly, never hyped.** Numbers and names do the flexing; adjectives don't.
 - "14-Hour Slow-Cooked Brisket" — the number *is* the flex. Not "exquisitely tender."
 - "We can name who grew the squash and who caught the fish — not 'organic' as a sticker, but a person we can call." *(Menu)*
-- "Head Chef Trevor Brown and Head of Experience Adam Sanchez — the same two people you'll talk to when you book. No rotating roster, no strangers in your house." *(Experiences FAQ)*
+- "Our own team. Trevor builds the menu and picks the crew. Some nights he's at your stove, and some nights a chef from the team leads the kitchen." *(Experiences FAQ)*
 - Reply time is always "two business days" — never "48 hours." No alcohol, ever, anywhere, even by implication.
 
 **Honesty as a feature, including when it costs something.** The site says no out loud and admits limits:
@@ -66,7 +66,7 @@ The cardinal sin is AI slop. Specific offenders, with what the site does instead
 | "This isn't just a dinner — it's a journey of connection." | The "not just X, it's Y" setup is the most ChatGPT-coded construction there is. (Plain contrast is fine — "the food is the invitation, not the point" — the crime is the *escalating* version.) | "That's not an accident. That's the whole design." |
 | "This is more than a meal. This is a remembrance." | The escalating two-line mic-drop: manufactured profundity, announcing depth instead of earning it. | "To make the world less lonely, around the table. That's it. That's the company." |
 | "At the intersection of food and community…" / "crafting your bespoke culinary experience" | Agency-deck language. Also the foodie five-dollar words: *libation, repast, terroir, unctuous, epicurean, bespoke* — none would come out of Trevor's mouth. | "We bring the full experience — menu, music, table, team — to your home or your milestone. You bring the people worth gathering." |
-| "An unforgettable, exquisite evening" | Hype adjectives are cheap; a real number is un-fakeable. | "45 events. 1,000+ guests." / "14-Hour Slow-Cooked Brisket." |
+| "An unforgettable, exquisite evening" | Hype adjectives are cheap; a real number is un-fakeable. | "60 events. 1,500+ guests." / "14-Hour Slow-Cooked Brisket." |
 | "We hold space for intentional nourishment, sourced with love." | Woo. Even words Trevor likes (abundance, ancestors) die when stacked into ungrounded density. | "Seasonal, traceable, cooked over fire where fire makes it better." |
 | "In today's fast-paced world…" / "Let's be honest…" | Dead-on-arrival openers. Get to the beat immediately. | "Our flagship. One candlelit table in a bamboo-lined garden…" |
 | "We happily accommodate all dietary needs!" | Chirpy service-speak flattens a real conviction into a checkbox. | "Guests with dietary restrictions often feel like an afterthought at events; here they get the kitchen's best work… the menu is adapted, not downgraded." |
@@ -103,7 +103,7 @@ Run every new piece of copy against this before it goes live:
 1. **Read it aloud.** Trevor writes for the ear and the heart. If it sounds like a brand, not a person, rewrite it.
 2. **Ctrl-F the tells:** "not just," "more than a," "journey," "curated," "elevate," "indulge," "bespoke," "crafted." Any hit is a rewrite until proven otherwise.
 3. **Is anything invented?** Every fact must be real and checkable. Brackets (`[Farm Name]`) stay bracketed until Trevor fills them.
-4. **Do the facts match the rest of the site?** 45 events, 1,000+ guests, two business days, no alcohol ever, Trevor + Adam. One contradiction breaks the trust the whole site is built on.
+4. **Do the facts match the rest of the site?** 60 events, 1,500+ guests, two business days, no alcohol ever, Trevor + Adam. One contradiction breaks the trust the whole site is built on.
 5. **Is the CTA from the settled vocabulary** (§2)? No freelanced verbs.
 6. **Does it land on something concrete** — a table, a fire, a name, a number — rather than an abstraction?
 7. **Would Trevor say this word out loud?** If it's "terroir," no. If it's "brisket," yes.

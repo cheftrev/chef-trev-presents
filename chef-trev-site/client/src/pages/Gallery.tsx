@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { GALLERY_IMAGES } from "@/lib/images";
 import { revealUp } from "@/lib/motion";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -48,35 +48,13 @@ export default function Gallery() {
     }
   }, [closeLightbox]);
 
-  useEffect(() => {
-    document.title = "Gallery | Candlelit Dinners in the Bamboo Oasis, LA";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Real nights at the table: candlelit dinners in a bamboo garden, wood-fired courses, live music, and 1,000+ guests gathered in Los Angeles.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "private dining event photos LA, bamboo garden dinner Los Angeles, supper club Los Angeles photos";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Gallery | Candlelit Dinners in the Bamboo Oasis, LA",
-      description: descContent,
-      path: "/gallery",
-      image: GALLERY_IMAGES[0].src,
-    });
-  }, []);
+  usePageHead({
+    title: "Gallery | Candlelit Dinners in the Bamboo Oasis, LA",
+    description: "Real nights at the table: candlelit dinners in a bamboo garden, wood-fired courses, live music, and 1,500+ guests gathered in Los Angeles.",
+    keywords: "private dining event photos LA, bamboo garden dinner Los Angeles, supper club Los Angeles photos",
+    path: "/gallery",
+    image: GALLERY_IMAGES[0].src,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Gallery", "/gallery"));
 

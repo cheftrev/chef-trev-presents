@@ -1,9 +1,8 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { IMAGES } from "@/lib/images";
 import { revealUp, viewportOnce } from "@/lib/motion";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -21,35 +20,13 @@ const TEAM = [
 ];
 
 export default function About() {
-  useEffect(() => {
-    document.title = "About Chef Trev | Private Chef & Host in Los Angeles";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Meet Chef Trevor Brown and the team behind LA's most personal dining experience — 45 events, 1,000+ guests, and a mission to make the world less lonely.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "private chef Los Angeles, Chef Trevor Brown, LA supper club chef, experiential dining company Los Angeles";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "About Chef Trev | Private Chef & Host in Los Angeles",
-      description: descContent,
-      path: "/about",
-      image: IMAGES.hero.chefPortrait,
-    });
-  }, []);
+  usePageHead({
+    title: "About Chef Trev | Private Chef & Host in Los Angeles",
+    description: "Meet Chef Trevor Brown and the team behind LA's most personal dining experience — 60 events, 1,500+ guests, and a mission to make the world less lonely.",
+    keywords: "private chef Los Angeles, Chef Trevor Brown, LA supper club chef, experiential dining company Los Angeles",
+    path: "/about",
+    image: IMAGES.hero.chefPortrait,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("About", "/about"));
 
@@ -127,7 +104,7 @@ export default function About() {
                   viewport={viewportOnce}
                   custom={2}
                 >
-                  I'm Trevor Brown — Chef Trev. I grew up north of Boston growing, foraging, and cooking our own food. I burned things. I undercooked things. I kept going until it tasted right. No culinary school. No Michelin kitchen. 45 events and 1,000+ guests later, I'll put our table up against anyone's.
+                  I'm Trevor Brown — Chef Trev. I grew up north of Boston growing, foraging, and cooking our own food. I burned things. I undercooked things. I kept going until it tasted right. No culinary school. No Michelin kitchen. 60 events and 1,500+ guests later, I'll put our table up against anyone's.
                 </motion.p>
                 <motion.p
                   variants={revealUp}
