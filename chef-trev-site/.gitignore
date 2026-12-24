@@ -6,3 +6,6 @@ dist/
 # Running `npm install` generates a competing package-lock.json -- committing it can
 # make Netlify resolve different dependency versions than pnpm does.
 package-lock.json
+
+# Phone check screenshots
+/phone-check/
