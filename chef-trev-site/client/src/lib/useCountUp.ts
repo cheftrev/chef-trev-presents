@@ -16,7 +16,8 @@ export function useCountUp(target: number, durationMs = 1600) {
         started.current = true;
         const start = performance.now();
         const tick = (now: number) => {
-          const p = Math.min((now - start) / durationMs, 1);
+          // A frame can be stamped slightly before start, which would show a negative count.
+          const p = Math.min(Math.max((now - start) / durationMs, 0), 1);
           const eased = 1 - Math.pow(1 - p, 3);
           setValue(Math.round(target * eased));
           if (p < 1) requestAnimationFrame(tick);
