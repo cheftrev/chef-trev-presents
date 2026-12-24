@@ -141,7 +141,7 @@ for (const route of pages) {
   });
   const { broken, look } = await page.evaluate(measure);
   broken.unshift(...crashes);
-  await page.screenshot({ path: path.join(SHOTS, `${route === "/" ? "home" : route.slice(1).replaceAll("/", "_")}.png`), fullPage: true });
+  await page.screenshot({ path: path.join(SHOTS, `${route === "/" ? "home" : route.slice(1).replaceAll("/", "_")}.jpg`), type: "jpeg", quality: 70, fullPage: true });
   await page.close();
   if (broken.length) bad++;
   if (broken.length || look.length) lines.push(route, ...broken.map((b) => `  - PROBLEM: ${b}`), ...look.map((l) => `  - Look at: ${l}`));

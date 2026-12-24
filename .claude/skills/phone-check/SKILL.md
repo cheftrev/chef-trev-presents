@@ -21,6 +21,6 @@ description: Check the Chef Trev Presents site at iPhone size before saying a ch
    - Buttons sit on one line, with clear space above.
    - Nothing is cut off, cramped or overlapping. Padding still feels paced, not uniform (§7).
 4. Run it again after fixing.
-5. When you tell Trevor it's ready, say which pages you checked on a phone and what you fixed. Name anything you couldn't check.
+5. When you tell Trevor it's ready, say which pages you checked on a phone and what you fixed. Name anything you couldn't check. If you couldn't open the screenshots, say so and ask him to look.
 
 It never submits the inquiry form, so the place card a guest sees after sending isn't covered. Check that by hand if you change `Contact.tsx`, and don't send a real inquiry to do it.
