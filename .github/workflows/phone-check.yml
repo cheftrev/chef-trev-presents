@@ -1,0 +1,47 @@
+# Opens every page at iPhone size on each pull request and flags layout problems.
+# It builds and looks at the site on the runner. It never deploys and has no secrets.
+name: Phone check
+
+on:
+  pull_request:
+
+concurrency:
+  group: phone-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  phone-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: chef-trev-site
+    steps:
+      # Actions are pinned to full commit SHAs, because tags can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install (pnpm version comes from package.json)
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: Build
+        run: npx vite build
+      - name: Install Playwright (drives the runner's own Chrome)
+        run: npm i -g --ignore-scripts playwright-core@1.63.0
+      - name: Make sure the check still catches a bad layout
+        run: node scripts/phone-check.mjs --self-test
+      - name: Check every page
+        run: node scripts/phone-check.mjs
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phone-screenshots
+          path: chef-trev-site/phone-check/
+          retention-days: 14
+          if-no-files-found: ignore
