@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { collectJsonLd } from "@/lib/seo";
 
 const SITE_URL = "https://cheftrevpresents.com";
 
@@ -31,6 +32,7 @@ export function breadcrumb3(
 }
 
 export function useJsonLd(id: string, data: object) {
+  collectJsonLd(id, data);
   useEffect(() => {
     let script = document.getElementById(id) as HTMLScriptElement | null;
     if (!script) {

@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
 import LegalPageLayout, { LegalSections, type LegalSection } from "@/components/LegalPageLayout";
 
@@ -53,25 +52,12 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function Accessibility() {
-  useEffect(() => {
-    document.title = "Accessibility Statement | Chef Trev Presents";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "How Chef Trev Presents approaches web accessibility on cheftrevpresents.com, and how to report a barrier.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Accessibility Statement | Chef Trev Presents",
-      description: descContent,
-      path: "/accessibility",
-      image: "/manus-storage/hero_people_dinner_moment_1.jpg",
-    });
-  }, []);
+  usePageHead({
+    title: "Accessibility Statement | Chef Trev Presents",
+    description: "How Chef Trev Presents approaches web accessibility on cheftrevpresents.com, and how to report a barrier.",
+    path: "/accessibility",
+    image: "/manus-storage/hero_people_dinner_moment_1.jpg",
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Accessibility Statement", "/accessibility"));
 

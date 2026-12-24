@@ -1,12 +1,10 @@
-# Netlify configuration for Chef Trev Presents (static SPA)
+# Netlify configuration for Chef Trev Presents (static site, one HTML file per page)
 [build]
   command = "npx vite build"
   publish = "dist/public"
 
 # Legacy URLs from the previous site. Google still crawls all three (confirmed in
-# Search Console, July 2026) but no route serves them, so they were falling through
-# to the SPA fallback below, rendering NotFound, and self-tagging noindex.
-# These must stay ABOVE the catch-all -- Netlify matches rules in order.
+# Search Console, July 2026) but no route serves them, so without these they would 404.
 [[redirects]]
   from = "/private-dinners"
   to = "/experiences/private-dinners"
@@ -22,9 +20,5 @@
   to = "/experiences/events"
   status = 301
 
-# Single-page-app fallback so /about, /menu, etc. resolve to the app.
-# (Netlify processes form POSTs before this, so the contact form still works.)
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all on purpose. The build writes a real file for every page (about.html, menu.html...; see
+# prerender.ts) and Netlify serves 404.html, with a 404 status, for anything else.

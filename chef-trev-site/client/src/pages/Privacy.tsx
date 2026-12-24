@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { setSocialMeta, setNoIndex } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import { useJsonLd, breadcrumb } from "@/lib/useJsonLd";
 import LegalPageLayout, { LegalSections, type LegalSection } from "@/components/LegalPageLayout";
 
@@ -111,26 +110,13 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function Privacy() {
-  useEffect(() => {
-    document.title = "Privacy Policy | Chef Trev Presents";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "How Chef Trev Presents collects, uses, and protects information from visitors and inquiry submissions on cheftrevpresents.com.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Privacy Policy | Chef Trev Presents",
-      description: descContent,
-      path: "/privacy",
-      image: "/manus-storage/hero_people_dinner_moment_1.jpg",
-    });
-    setNoIndex();
-  }, []);
+  usePageHead({
+    title: "Privacy Policy | Chef Trev Presents",
+    description: "How Chef Trev Presents collects, uses, and protects information from visitors and inquiry submissions on cheftrevpresents.com.",
+    path: "/privacy",
+    image: "/manus-storage/hero_people_dinner_moment_1.jpg",
+    noindex: true,
+  });
 
   useJsonLd("breadcrumb", breadcrumb("Privacy Policy", "/privacy"));
 

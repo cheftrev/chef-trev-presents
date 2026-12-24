@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { IMAGES } from "@/lib/images";
 import { revealUp, viewportOnce } from "@/lib/motion";
 import { useCountUp } from "@/lib/useCountUp";
-import { setSocialMeta } from "@/lib/seo";
+import { usePageHead } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -29,35 +29,13 @@ export default function Home() {
   const { scrollY } = useScroll();
   const heroImageY = useTransform(scrollY, [0, 300], [0, 80]);
 
-  useEffect(() => {
-    document.title = "Chef Trev Presents | Immersive Private Dining in LA";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = "Candlelit, family-style dinners in a bamboo garden in Los Angeles. Chef's table experiences, private events & farm-traced menus. 1,000+ guests served.";
-    if (metaDesc) {
-      metaDesc.setAttribute('content', descContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = descContent;
-      document.head.appendChild(meta);
-    }
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    const keywordsContent = "immersive dining Los Angeles, private dining experience LA, chef's table Los Angeles, experiential dinner party LA, Chef Trev Presents";
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = keywordsContent;
-      document.head.appendChild(meta);
-    }
-    setSocialMeta({
-      title: "Chef Trev Presents | Immersive Private Dining in LA",
-      description: descContent,
-      path: "/",
-      image: IMAGES.hero.peopleDinnerMoment1,
-    });
-  }, []);
+  usePageHead({
+    title: "Chef Trev Presents | Immersive Private Dining in LA",
+    description: "Candlelit, family-style dinners in a bamboo garden in Los Angeles. Chef's table experiences, private events & farm-traced menus. 1,500+ guests served.",
+    keywords: "immersive dining Los Angeles, private dining experience LA, chef's table Los Angeles, experiential dinner party LA, Chef Trev Presents",
+    path: "/",
+    image: IMAGES.hero.peopleDinnerMoment1,
+  });
 
   return (
     <div className="min-h-screen bg-warm-black text-cream">
@@ -186,8 +164,8 @@ export default function Home() {
             className="max-w-3xl mx-auto px-5 sm:px-8 mt-20 sm:mt-24"
           >
             <div className="flex flex-col sm:flex-row items-center justify-center gap-12 sm:gap-20">
-              <CountUpStat target={45} label="Events" />
-              <CountUpStat target={1000} suffix="+" label="Guests" />
+              <CountUpStat target={60} label="Events" />
+              <CountUpStat target={1500} suffix="+" label="Guests" />
             </div>
             <p className="mt-10 text-center text-cream/60 max-w-md mx-auto">
               One belief: everyone at the table should leave feeling seen, heard, and loved.
@@ -412,6 +390,26 @@ export default function Home() {
               viewport={viewportOnce}
               custom={1}
               className="font-serif text-xl sm:text-2xl md:text-3xl leading-relaxed italic text-cream/90 mb-8"
+            >
+              "Every dish landed. The fact that he delivered this level of quality outside of his home kitchen, in an entirely unconventional environment, is a testament to how exceptional he is."
+            </motion.blockquote>
+            <motion.p
+              variants={revealUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              custom={2}
+              className="text-cream/70 text-sm tracking-wider uppercase"
+            >
+              — Jonathan Chang, CEO of Markit AI, Creators x Founders Dinner, December 2025
+            </motion.p>
+            <motion.blockquote
+              variants={revealUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              custom={1}
+              className="font-serif text-xl sm:text-2xl md:text-3xl leading-relaxed italic text-cream/90 mb-8 mt-16 pt-16 border-t border-cream/10"
             >
               "I came alone, got sat between two strangers, and by the second course we were arguing about the best taco in LA like old friends. Three hours, no phones, brisket you could cut with a spoon. I've been to a lot of dinners in this city. I still think about that one."
             </motion.blockquote>

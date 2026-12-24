@@ -1,6 +1,13 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "wouter";
 
+const BUILD_YEAR = __BUILD_YEAR__;
+const noSubscription = () => () => {};
+
 export default function Footer() {
+  // The HTML carries the build year; the browser then swaps in the current one.
+  const year = useSyncExternalStore(noSubscription, () => new Date().getFullYear(), () => BUILD_YEAR);
+
   return (
     <footer className="bg-warm-black border-t border-white/5">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
@@ -61,7 +68,7 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p className="text-xs text-cream/60">
-              &copy; {new Date().getFullYear()} Chef Trev Presents. All rights reserved.
+              &copy; {year} Chef Trev Presents. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
               <Link href="/privacy" className="text-xs text-cream/60 hover:text-gold transition-colors duration-300">

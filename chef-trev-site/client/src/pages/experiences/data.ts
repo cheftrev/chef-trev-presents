@@ -80,7 +80,7 @@ export const EXPERIENCES: Experience[] = [
       },
       {
         q: "Who actually shows up on the night?",
-        a: "Head Chef Trevor Brown and Head of Experience Adam Sanchez — the same two people you'll talk to when you book. No rotating roster, no strangers in your house. The people planning your night are the people at your stove.",
+        a: "Our own team. Trevor builds the menu and picks the crew. Some nights he's at your stove, and some nights a chef from the team leads the kitchen. Ask when you book and we'll tell you who's cooking.",
       },
     ],
     siblings: ["chefs-table", "events"],
@@ -179,7 +179,7 @@ export const EXPERIENCES: Experience[] = [
       },
       {
         q: "Who actually travels?",
-        a: "Head Chef Trevor Brown and Head of Experience Adam Sanchez — the same two people behind every Chef Trev Presents dinner. No franchise crew, no subcontracted team wearing our name. The table travels because we do.",
+        a: "Our own team, the same people behind our dinners in Los Angeles. Trevor builds the menu and picks the crew. Ask when you book and we'll tell you who's making the trip. The table travels because we do.",
       },
     ],
     siblings: ["brand-collaborations", "chefs-table"],

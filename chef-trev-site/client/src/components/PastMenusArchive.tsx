@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PAST_MENUS } from "@/lib/pastMenus";
 import { revealUp, viewportOnce } from "@/lib/motion";
@@ -87,37 +87,34 @@ export default function PastMenusArchive() {
                   </div>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`past-menu-${menu.slug}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 sm:px-8 pb-8 pt-2 border-t border-warm-black/10">
-                        <ul className="space-y-4 mb-6">
-                          {menu.dishes.map((dish) => (
-                            <li key={dish.name}>
-                              <p className="font-serif text-lg leading-tight">{dish.name}</p>
-                              {dish.description && (
-                                <p className="text-warm-black/60 text-sm leading-relaxed mt-1">{dish.description}</p>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="text-xs text-warm-black/50 leading-relaxed space-y-1">
-                          {menu.team.map((t) => (
-                            <p key={t}>{t}</p>
-                          ))}
-                          {menu.credit && <p className="pt-2 italic">{menu.credit}</p>}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always in the page, so search engines can read the dishes. Closed = zero height and inert. */}
+                <motion.div
+                  id={`past-menu-${menu.slug}`}
+                  initial={false}
+                  animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden"
+                  inert={!isOpen}
+                >
+                  <div className="px-6 sm:px-8 pb-8 pt-2 border-t border-warm-black/10">
+                    <ul className="space-y-4 mb-6">
+                      {menu.dishes.map((dish) => (
+                        <li key={dish.name}>
+                          <p className="font-serif text-lg leading-tight">{dish.name}</p>
+                          {dish.description && (
+                            <p className="text-warm-black/60 text-sm leading-relaxed mt-1">{dish.description}</p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="text-xs text-warm-black/50 leading-relaxed space-y-1">
+                      {menu.team.map((t) => (
+                        <p key={t}>{t}</p>
+                      ))}
+                      {menu.credit && <p className="pt-2 italic">{menu.credit}</p>}
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
             );
           })}
